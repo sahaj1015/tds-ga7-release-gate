@@ -1,20 +1,4 @@
 name: TDS GA7 Release Gate
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-permissions:
-  contents: read
-  packages: write
-  id-token: none
-jobs:
-  release-gate:
-    runs-on: ubuntu-latest
-    steps:
-      - name: "TDS identity: 24f3005134@ds.study.iitm.ac.in"
-        run: echo "TDS identity: 24f3005134@ds.study.iitm.ac.in"
-      - uses: actions/checkout@v4
-      - name: Show Node version
-        run: node --version
-      - name: Test release gate policy
-        run: node test.mjs
+on: {push: {branches: [main]}}
+permissions: {contents: read, packages: write, id-token: none}
+jobs: {release-gate: {runs-on: ubuntu-latest, steps: [{name: "TDS identity: 24f3005134@ds.study.iitm.ac.in", run: "echo TDS identity"}, {uses: "actions/checkout@v4"}, {name: "Test release gate policy", run: "node test.mjs"}]}}
